@@ -1,0 +1,155 @@
+Actúa como un desarrollador Full Stack senior experto en HTML5, CSS3 y JavaScript ES6+. Crea un proyecto completo de una tienda virtual profesional de venta de libros llamado "BookVerse". El proyecto debe cumplir exactamente con una evaluación universitaria de Diseño Web y debe desarrollarse únicamente con HTML, CSS y JavaScript puro, sin utilizar Bootstrap, React, Vue, Angular, jQuery ni ninguna librería externa.
+
+El proyecto debe ser compatible con hosting gratuito Somee, por lo que todos los archivos deben ser estáticos y funcionar simplemente subiendo index.html, styles.css, script.js y la carpeta de imágenes.
+
+La estructura debe ser:
+
+/index.html
+/styles.css
+/script.js
+/img/
+
+La página debe tener un diseño moderno, elegante, totalmente responsive y profesional.
+
+Debe incluir:
+
+• Barra de navegación fija.
+• Logo BookVerse.
+• Menú Inicio, Catálogo, Ofertas, Nosotros, Contacto y Carrito.
+• Hero principal con imagen y botón "Comprar ahora".
+• Sección de categorías.
+• Catálogo con mínimo 20 libros.
+• Cada libro debe mostrar:
+
+* Portada
+* Título
+* Autor
+* Género
+* Precio
+* Stock
+* Calificación
+* Botón Agregar al carrito
+
+El carrito debe permitir:
+
+• Agregar productos.
+• Eliminar productos.
+• Cambiar cantidades.
+• Vaciar carrito.
+• Calcular subtotal.
+• Calcular IGV (18%).
+• Calcular total.
+• Mostrar cantidad de productos.
+• Mostrar mensaje cuando el carrito esté vacío.
+• Guardar automáticamente el carrito usando localStorage.
+
+Debe incluir buscador en tiempo real por título y autor.
+
+Debe incluir filtros por:
+
+• Categoría
+• Precio
+• Autor
+
+Debe incluir ordenamiento por:
+
+• Precio mayor
+• Precio menor
+• Nombre A-Z
+• Nombre Z-A
+
+Debe tener formulario de contacto con validaciones completas usando JavaScript.
+
+Debe mostrar mensajes de éxito y error.
+
+Debe contener animaciones suaves.
+
+Debe ser completamente responsive para computadora, tablet y celular.
+
+Implementar correctamente todos los siguientes temas de JavaScript porque serán evaluados:
+
+1. Valores, tipos de datos y operadores.
+
+2. Estructuras de control:
+
+* if
+* else
+* switch
+* for
+* while
+* do while
+
+3. Funciones:
+
+* funciones normales
+* funciones flecha
+* parámetros
+* retorno
+* funciones recursivas
+* funciones de orden superior
+
+4. Objetos.
+
+5. Arrays.
+
+6. Métodos de arrays:
+
+* map
+* filter
+* reduce
+* find
+* some
+* every
+* sort
+
+7. Encapsulamiento mediante clases.
+
+8. Métodos privados y públicos.
+
+9. Clases.
+
+10. Herencia.
+
+11. Polimorfismo.
+
+12. Prototipos.
+
+13. Map de JavaScript.
+
+14. Manipulación completa del DOM.
+
+15. Eventos:
+
+* click
+* submit
+* input
+* keyup
+* keydown
+* focus
+* blur
+* change
+* load
+* scroll
+
+16. Temporizadores:
+
+* setTimeout
+* setInterval
+
+17. Propagación de eventos:
+
+* Capturing
+* Bubbling
+* stopPropagation()
+
+18. Uso correcto de addEventListener.
+
+19. Código completamente modular y organizado.
+
+20. Comentarios explicando cada sección.
+
+El proyecto debe verse como una tienda real de libros y no como un trabajo básico de estudiante.
+
+Además, al finalizar, genera un README indicando cómo ejecutar el proyecto en Replit y cómo publicarlo en Somee mediante FTP o FileZilla.
+
+No omitas ningún requisito. El código debe estar listo para ejecutar sin errores.

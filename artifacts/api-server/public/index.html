@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BookVerse - Tu librería virtual con los mejores títulos a los mejores precios">
+  <title>BookVerse - Tu Librería Virtual</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===================== BARRA DE NAVEGACIÓN ===================== -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#inicio" class="logo" aria-label="BookVerse inicio">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">Book<span class="logo-accent">Verse</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks" role="navigation">
+        <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+        <li><a href="#catalogo" class="nav-link">Catálogo</a></li>
+        <li><a href="#ofertas" class="nav-link">Ofertas</a></li>
+        <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Ver carrito">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menú" aria-expanded="false">
+          <span class="hamburger"></span>
+          <span class="hamburger"></span>
+          <span class="hamburger"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== SECCIÓN HERO ===================== -->
+  <section id="inicio" class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-content">
+      <p class="hero-subtitle">🌟 Bienvenido a la mejor librería virtual</p>
+      <h1 class="hero-title">Descubre tu próxima <br><span class="hero-accent">gran lectura</span></h1>
+      <p class="hero-desc">Miles de títulos para todos los gustos. Libros seleccionados por expertos con los mejores precios del mercado.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="heroComprarBtn">Comprar Ahora</button>
+        <button class="btn-secondary" id="heroVerBtn">Ver Catálogo</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <strong id="statLibros">22+</strong>
+          <span>Títulos</span>
+        </div>
+        <div class="stat">
+          <strong>8</strong>
+          <span>Géneros</span>
+        </div>
+        <div class="stat">
+          <strong id="statClientes">1,200+</strong>
+          <span>Clientes</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="book-stack" id="heroBookStack"></div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- ===================== CATEGORÍAS ===================== -->
+  <section id="categorias" class="section categories-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Explora por Género</h2>
+        <p class="section-subtitle">Encuentra exactamente lo que estás buscando</p>
+      </div>
+      <div class="category-grid" id="categoryGrid">
+        <!-- Generado por JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CATÁLOGO ===================== -->
+  <section id="catalogo" class="section catalog-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Catálogo de Libros</h2>
+        <p class="section-subtitle">Explora nuestra colección completa</p>
+      </div>
+
+      <!-- Buscador -->
+      <div class="search-wrapper">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar por título o autor..."
+            autocomplete="off"
+            aria-label="Buscar libros"
+          >
+          <button class="search-clear" id="searchClear" aria-label="Limpiar búsqueda">✕</button>
+        </div>
+      </div>
+
+      <!-- Filtros y Ordenamiento -->
+      <div class="filters-bar" id="filtersBar">
+        <div class="filter-group">
+          <label for="filterCategory">Género:</label>
+          <select id="filterCategory" aria-label="Filtrar por género">
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterPrice">Precio:</label>
+          <select id="filterPrice" aria-label="Filtrar por precio">
+            <option value="">Cualquier precio</option>
+            <option value="0-30">Hasta S/ 30</option>
+            <option value="30-45">S/ 30 – S/ 45</option>
+            <option value="45-99">S/ 45 a más</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterAuthor">Autor:</label>
+          <select id="filterAuthor" aria-label="Filtrar por autor">
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="sortOrder">Ordenar:</label>
+          <select id="sortOrder" aria-label="Ordenar libros">
+            <option value="default">Por defecto</option>
+            <option value="price-asc">Precio: Menor a Mayor</option>
+            <option value="price-desc">Precio: Mayor a Menor</option>
+            <option value="name-asc">Nombre: A–Z</option>
+            <option value="name-desc">Nombre: Z–A</option>
+            <option value="rating-desc">Mejor Calificados</option>
+          </select>
+        </div>
+        <button class="btn-clear-filters" id="clearFiltersBtn">Limpiar Filtros</button>
+      </div>
+
+      <!-- Info de resultados -->
+      <div class="results-info" id="resultsInfo">
+        <span id="resultsCount"></span>
+        <span class="active-filters" id="activeFilters"></span>
+      </div>
+
+      <!-- Grid de libros -->
+      <div class="book-grid" id="bookGrid">
+        <!-- Generado por JavaScript -->
+      </div>
+
+      <!-- Estado vacío -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="empty-icon">📭</div>
+        <h3>No se encontraron libros</h3>
+        <p>Intenta ajustar los filtros o la búsqueda.</p>
+        <button class="btn-primary" id="emptyResetBtn">Ver todos los libros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OFERTAS ===================== -->
+  <section id="ofertas" class="section offers-section">
+    <div class="container">
+      <div class="section-header offers-header">
+        <div>
+          <h2 class="section-title">Ofertas Especiales</h2>
+          <p class="section-subtitle">Aprovecha nuestros descuentos exclusivos por tiempo limitado</p>
+        </div>
+        <div class="countdown" id="countdown">
+          <p class="countdown-label">Oferta termina en:</p>
+          <div class="countdown-timer">
+            <div class="time-unit"><span id="cdHoras">00</span><small>Horas</small></div>
+            <div class="time-sep">:</div>
+            <div class="time-unit"><span id="cdMinutos">00</span><small>Min</small></div>
+            <div class="time-sep">:</div>
+            <div class="time-unit"><span id="cdSegundos">00</span><small>Seg</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="book-grid offers-grid" id="offersGrid">
+        <!-- Generado por JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NOSOTROS ===================== -->
+  <section id="nosotros" class="section about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-card">
+            <div class="about-icon-big">📖</div>
+            <h3>Desde 2018</h3>
+            <p>Conectando lectores con grandes historias</p>
+          </div>
+        </div>
+        <div class="about-content">
+          <h2 class="section-title">Sobre BookVerse</h2>
+          <p class="about-text">Somos una librería virtual apasionada por la lectura, con más de 6 años conectando a lectores con los mejores autores del mundo.</p>
+          <p class="about-text">Nuestra misión es hacer que los libros sean accesibles para todos, ofreciendo una experiencia de compra fácil, rápida y segura.</p>
+          <div class="about-features">
+            <div class="feature">
+              <span class="feature-icon">🚚</span>
+              <div>
+                <h4>Envío rápido</h4>
+                <p>Entrega en 24–48 horas</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🔒</span>
+              <div>
+                <h4>Pago seguro</h4>
+                <p>Transacciones 100% protegidas</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">↩️</span>
+              <div>
+                <h4>Devolución fácil</h4>
+                <p>30 días para cambios</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">💬</span>
+              <div>
+                <h4>Soporte 24/7</h4>
+                <p>Siempre disponibles</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACTO ===================== -->
+  <section id="contacto" class="section contact-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Contáctanos</h2>
+        <p class="section-subtitle">¿Tienes alguna pregunta? Estamos aquí para ayudarte.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="ci-icon">📧</span>
+            <div>
+              <h4>Email</h4>
+              <p>info@bookverse.pe</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">📞</span>
+            <div>
+              <h4>Teléfono</h4>
+              <p>+51 01 234 5678</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">📍</span>
+            <div>
+              <h4>Dirección</h4>
+              <p>Av. Javier Prado 1234, Lima, Perú</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">🕐</span>
+            <div>
+              <h4>Horario</h4>
+              <p>Lun–Vie: 9:00 AM – 6:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="contactNombre">Nombre completo *</label>
+            <input type="text" id="contactNombre" name="nombre" placeholder="Tu nombre" autocomplete="name">
+            <span class="field-error" id="errNombre"></span>
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Correo electrónico *</label>
+            <input type="email" id="contactEmail" name="email" placeholder="tu@correo.com" autocomplete="email">
+            <span class="field-error" id="errEmail"></span>
+          </div>
+          <div class="form-group">
+            <label for="contactTelefono">Teléfono</label>
+            <input type="tel" id="contactTelefono" name="telefono" placeholder="+51 999 000 111" autocomplete="tel">
+            <span class="field-error" id="errTelefono"></span>
+          </div>
+          <div class="form-group">
+            <label for="contactAsunto">Asunto *</label>
+            <select id="contactAsunto" name="asunto">
+              <option value="">Selecciona un asunto</option>
+              <option value="pedido">Consulta sobre pedido</option>
+              <option value="devolucion">Devolución</option>
+              <option value="catalogo">Consulta de catálogo</option>
+              <option value="otro">Otro</option>
+            </select>
+            <span class="field-error" id="errAsunto"></span>
+          </div>
+          <div class="form-group">
+            <label for="contactMensaje">Mensaje *</label>
+            <textarea id="contactMensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..."></textarea>
+            <span class="field-error" id="errMensaje"></span>
+            <span class="char-count" id="charCount">0 / 500</span>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="contactTerminos" name="terminos">
+              <span>Acepto los <a href="#" class="link">términos y condiciones</a></span>
+            </label>
+            <span class="field-error" id="errTerminos"></span>
+          </div>
+          <button type="submit" class="btn-primary btn-full" id="submitBtn">
+            <span>Enviar Mensaje</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-icon">📚</span>
+            <span class="logo-text">Book<span class="logo-accent">Verse</span></span>
+          </div>
+          <p>Tu librería virtual de confianza. Encuentra los mejores libros a los mejores precios.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#ofertas">Ofertas</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Géneros</h4>
+          <ul id="footerGenres">
+            <!-- Generado por JS -->
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Ayuda</h4>
+          <ul>
+            <li><a href="#contacto">Preguntas frecuentes</a></li>
+            <li><a href="#contacto">Política de devolución</a></li>
+            <li><a href="#contacto">Términos de uso</a></li>
+            <li><a href="#contacto">Privacidad</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear"></span> BookVerse. Todos los derechos reservados.</p>
+        <p>Hecho con ❤️ para lectores apasionados</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL DEL CARRITO ===================== -->
+  <div class="modal-overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-label="Carrito de compras">
+    <div class="cart-modal" id="cartModal">
+      <div class="cart-header">
+        <h2>🛒 Mi Carrito</h2>
+        <button class="cart-close" id="cartClose" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div class="cart-body" id="cartBody">
+        <!-- Generado por JavaScript -->
+      </div>
+
+      <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div class="cart-totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">S/ 0.00</span>
+          </div>
+          <div class="total-row">
+            <span>IGV (18%)</span>
+            <span id="cartIgv">S/ 0.00</span>
+          </div>
+          <div class="total-row total-final">
+            <span>Total</span>
+            <span id="cartTotal">S/ 0.00</span>
+          </div>
+        </div>
+        <div class="cart-actions">
+          <button class="btn-outline" id="clearCartBtn">Vaciar carrito</button>
+          <button class="btn-primary" id="checkoutBtn">Proceder al pago</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CONTENEDOR DE NOTIFICACIONES ===================== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ===================== BOTÓN SCROLL TOP ===================== -->
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Volver arriba">↑</button>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
